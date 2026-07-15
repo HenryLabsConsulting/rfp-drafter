@@ -1,0 +1,412 @@
+# Synthetic answer library for Meridian Data Works (a fictional boutique data
+# consultancy). Every fact in this file is invented for the rfp-drafter demo —
+# no real company, client, or engagement is described here.
+#
+# Each entry is a self-contained, citable unit: retrieval (rfpdraft retrieve)
+# ranks entries against a question, and the later drafting stage cites entry
+# ids directly in generated answers.
+
+entries:
+  # --- Company facts ------------------------------------------------------
+  - id: CF-01
+    category: company_facts
+    title: Firm overview
+    tags: [founding, headquarters, history, overview]
+    content: >-
+      Meridian Data Works was founded in 2015 and is headquartered in Grand
+      Rapids, Michigan. The firm has spent its entire eleven-year history
+      focused on civic and public-sector data platforms, working with county,
+      municipal, and state agencies across the Great Lakes region.
+
+  - id: CF-02
+    category: company_facts
+    title: Core service offerings
+    tags: [services, offerings, capabilities]
+    content: >-
+      Meridian's core service offerings are data integration and ETL/ELT
+      pipeline development, cloud data warehousing, self-service BI dashboard
+      design, public-records-request analytics, and AI-assisted reporting
+      built on top of governed data warehouses.
+
+  - id: CF-03
+    category: company_facts
+    title: Team size and structure
+    tags: [headcount, staffing, team, org-structure]
+    content: >-
+      Meridian employs 34 people: 14 data engineers, 8 analysts, 5 project
+      managers, 4 QA specialists, and 3 leadership/operations staff. Project
+      teams are staffed from this core group rather than from a contractor
+      bench for the substantial majority of engagement work.
+
+  - id: CF-04
+    category: company_facts
+    title: Ownership and financial stability
+    tags: [ownership, financial-stability, bonding]
+    content: >-
+      Meridian has been 100% employee-owned since a 2019 recapitalization,
+      carries no outstanding institutional debt, and is bonded up to $2
+      million per engagement.
+
+  - id: CF-05
+    category: company_facts
+    title: Service area and delivery model
+    tags: [service-area, delivery-model, remote, onsite]
+    content: >-
+      Meridian serves county, municipal, and state government clients across
+      the Great Lakes region using a hybrid delivery model: most work is
+      performed remotely, with quarterly onsite reviews as the standard
+      cadence for engagements longer than three months.
+
+  - id: CF-06
+    category: company_facts
+    title: Industry recognition
+    tags: [awards, recognition, associations]
+    content: >-
+      Meridian received the 2024 "Rising Civic Tech Vendor" award from the
+      Midwest GovTech Alliance and participates in the NASCIO vendor
+      community as a non-voting member. Meridian does not hold any
+      state-issued small-business or disadvantaged-business certification at
+      this time.
+
+  # --- Methodology ---------------------------------------------------------
+  - id: MTH-01
+    category: methodology
+    title: Discovery and requirements-gathering methodology
+    tags: [discovery, requirements, kickoff, stakeholder-interviews]
+    content: >-
+      Every engagement opens with a structured three-week discovery sprint:
+      stakeholder interviews across every contributing department, a full
+      inventory of existing data sources and current-state architecture, and
+      a prioritized requirements backlog maintained on a shared project
+      board that the client can view throughout the engagement.
+
+  - id: MTH-02
+    category: methodology
+    title: Data pipeline architecture approach
+    tags: [architecture, elt, etl, pipeline-design, integration]
+    content: >-
+      Meridian builds a modular ELT pattern for multi-source integrations: a
+      raw landing zone for unmodified source extracts, a staged/cleaned
+      layer that applies validation and standardization rules, and a curated
+      mart layer built for reporting. Orchestration uses open-source
+      schedulers and source-agnostic connectors so department systems can be
+      added or swapped without rearchitecting the pipeline.
+
+  - id: MTH-03
+    category: methodology
+    title: Delivery methodology and scope management
+    tags: [agile, scrum, delivery-methodology, scope-changes, change-requests]
+    content: >-
+      Meridian delivers using Agile/Scrum in two-week sprints with a client
+      product owner embedded in sprint planning and demos. Scope changes
+      during an active engagement are handled through a lightweight change
+      request form that documents the requested change, its cost and
+      schedule impact, and requires client sign-off before work begins.
+
+  - id: MTH-04
+    category: methodology
+    title: Quality assurance and testing process
+    tags: [qa, testing, data-quality, uat, regression]
+    content: >-
+      Automated data-quality tests — schema checks, null checks, and
+      referential-integrity checks — run on every pipeline build. Each
+      engagement maintains a project-specific regression suite, and a formal
+      UAT sign-off checklist is completed with the client before any
+      component goes live.
+
+  - id: MTH-05
+    category: methodology
+    title: Documentation standards
+    tags: [documentation, data-dictionary, runbook, handoff]
+    content: >-
+      Every engagement delivers a data dictionary, a pipeline runbook, an
+      architecture diagram, and an as-built handoff document at project
+      close. The client reviews and signs off on documentation completeness
+      before final invoicing.
+
+  - id: MTH-06
+    category: methodology
+    title: Change management and end-user adoption
+    tags: [change-management, training, adoption, office-hours]
+    content: >-
+      Meridian runs end-user training sessions ahead of go-live and staffs
+      office-hours support for the first 60 days after launch. Adoption is
+      tracked with usage metrics shared with the client in a dedicated
+      dashboard so low-adoption teams can be identified and supported early.
+
+  # --- Security -------------------------------------------------------------
+  - id: SEC-01
+    category: security
+    title: Encryption standards
+    tags: [encryption, at-rest, in-transit, tls, aes, kms]
+    content: >-
+      Data in transit is protected with TLS 1.2 or higher on every managed
+      connection. Data at rest is encrypted with AES-256 across all managed
+      data stores, with encryption keys held in a cloud key-management
+      service and rotated on a 90-day schedule.
+
+  - id: SEC-02
+    category: security
+    title: Access control and identity management
+    tags: [access-control, rbac, identity-management, sso, saml]
+    content: >-
+      Meridian applies role-based access control on a least-privilege basis
+      to every managed system. Where the client operates an identity
+      provider, Meridian integrates via SSO/SAML rather than issuing
+      separate credentials. Access grants are reviewed quarterly and revoked
+      immediately on staff offboarding or engagement close.
+
+  - id: SEC-03
+    category: security
+    title: Incident response plan
+    tags: [incident-response, breach, security-incident, notification]
+    content: >-
+      Meridian maintains a documented incident response plan with a 4-hour
+      initial-notification SLA for confirmed security incidents affecting
+      client data. A named incident commander leads the response, and a
+      written post-incident report is delivered to the client within 5
+      business days of resolution.
+
+  - id: SEC-04
+    category: security
+    title: Backup and disaster recovery
+    tags: [backup, disaster-recovery, restore, redundancy]
+    content: >-
+      Managed data stores are backed up nightly with 30-day retention and
+      cross-region redundancy. Restore capability is verified with quarterly
+      drills, and drill results are made available to clients on request.
+
+  - id: SEC-05
+    category: security
+    title: Personnel security practices
+    tags: [background-checks, personnel-security, training, confidentiality]
+    content: >-
+      All Meridian staff pass a background check before being assigned to a
+      client engagement and complete annual security-awareness training. Any
+      contractor engaged on client work signs a confidentiality agreement
+      that meets or exceeds the client's own requirements.
+
+  - id: SEC-06
+    category: security
+    title: Data residency
+    tags: [data-residency, hosting, region]
+    content: >-
+      Production data is hosted exclusively in U.S. data centers. Clients
+      may request a specific hosting region among Meridian's supported
+      regions at contract signing; Meridian does not currently offer hosting
+      outside the United States.
+
+  # --- Past performance -----------------------------------------------------
+  - id: PP-01
+    category: past_performance
+    title: "Case study: Ottawa County data consolidation"
+    tags: [case-study, county, consolidation, warehouse, past-performance]
+    content: >-
+      2022-2023: Meridian consolidated six county-department databases into
+      a single governed warehouse for Ottawa County and delivered
+      self-service BI access to 40 county staff. The engagement completed on
+      the original schedule and under the approved budget.
+
+  - id: PP-02
+    category: past_performance
+    title: "Case study: City of Holland open-records dashboard"
+    tags: [case-study, city, municipal, public-records, dashboard]
+    content: >-
+      2021: Meridian built a public-facing analytics dashboard for the City
+      of Holland to track public-records-request volume and turnaround
+      time. Average request response time dropped 35% within the first two
+      quarters after launch.
+
+  - id: PP-03
+    category: past_performance
+    title: "Case study: Kalamazoo County health department reporting"
+    tags: [case-study, county, health-department, automation, compliance-reporting]
+    content: >-
+      2023-2024: Meridian automated state-mandated public-health reporting
+      for Kalamazoo County, replacing more than 20 hours per month of manual
+      spreadsheet work with a validated, auditable pipeline.
+
+  - id: PP-04
+    category: past_performance
+    title: "Case study: Great Lakes Regional Housing Authority warehouse"
+    tags: [case-study, housing-authority, multi-county, grant-compliance]
+    content: >-
+      2020-2021: Meridian built an ETL pipeline and warehouse for a
+      multi-county housing-assistance program, adding a grant-compliance
+      reporting layer used to satisfy federal grant-reporting requirements.
+
+  - id: PP-05
+    category: past_performance
+    title: "Case study: Van Buren County budget analytics rebuild"
+    tags: [case-study, county, budget, finance, dashboard]
+    content: >-
+      2022: Meridian replaced a legacy budget-reporting tool for Van Buren
+      County with a governed dashboard suite. The county finance department
+      adopted the new platform as its system of record for budget reporting.
+
+  - id: PP-06
+    category: past_performance
+    title: "Case study: nonprofit statewide impact reporting consortium"
+    tags: [case-study, nonprofit, consortium, grant-reporting, standardization]
+    content: >-
+      2019-2020: Meridian delivered a shared reporting platform for a
+      consortium of 12 nonprofits, standardizing impact metrics across
+      multiple grant funders who had previously required separate,
+      inconsistent reports from each organization.
+
+  # --- Staffing ---------------------------------------------------------------
+  - id: STF-01
+    category: staffing
+    title: Proposed project manager
+    tags: [project-manager, pmp, bio, resume]
+    content: >-
+      The proposed project manager has 9 years of public-sector delivery
+      experience, is PMP-certified, and led the Ottawa County consolidation
+      and Kalamazoo County reporting-platform engagements described in
+      Meridian's past-performance history.
+
+  - id: STF-02
+    category: staffing
+    title: Proposed lead data engineer
+    tags: [data-engineer, bio, resume, orchestration]
+    content: >-
+      The proposed lead data engineer has 7 years of experience building ELT
+      pipelines for government and healthcare clients, with a background in
+      cloud data warehousing and pipeline orchestration tooling.
+
+  - id: STF-03
+    category: staffing
+    title: Subcontracting approach
+    tags: [subcontracting, disclosure]
+    content: >-
+      Meridian self-performs the substantial majority of engagement work
+      with its own staff. Subcontractors are used selectively, most often
+      for specialized visualization design work, and are always disclosed
+      to the client by name before contract execution.
+
+  - id: STF-04
+    category: staffing
+    title: Team ramp-up and staffing plan
+    tags: [ramp-up, staffing-plan, surge-capacity, bench]
+    content: >-
+      The core project team is assigned at kickoff and held constant through
+      the engagement to preserve institutional knowledge. A bench of 6
+      additional engineers is available for surge capacity during
+      schedule-critical phases.
+
+  # --- Compliance ---------------------------------------------------------------
+  - id: CMP-01
+    category: compliance
+    title: Public records law familiarity
+    tags: [foia, public-records, redaction, audit-logging]
+    content: >-
+      Meridian's platforms are designed with FOIA and public-records-request
+      workflows in mind, including built-in redaction support and audit
+      logging of every access to records-related data.
+
+  - id: CMP-02
+    category: compliance
+    title: Accessibility compliance
+    tags: [accessibility, wcag, ada]
+    content: >-
+      All client-facing dashboards and reports Meridian builds are designed
+      to meet WCAG 2.1 AA accessibility guidelines, and accessibility
+      testing is a standard item on Meridian's QA checklist for every
+      deliverable.
+
+  - id: CMP-03
+    category: compliance
+    title: Records retention policy
+    tags: [data-retention, deletion, transition-window]
+    content: >-
+      Client data is retained only for the duration of the engagement plus a
+      90-day transition window, after which it is securely deleted, unless
+      the client specifies a different retention period in writing.
+
+  - id: CMP-04
+    category: compliance
+    title: Conflict of interest policy
+    tags: [conflict-of-interest, disclosure, ethics]
+    content: >-
+      Meridian discloses any potential conflicts of interest before contract
+      execution and runs an internal conflict-check process at the start of
+      every new engagement.
+
+  # --- Data governance ---------------------------------------------------------------
+  - id: DG-01
+    category: data_governance
+    title: Data quality framework
+    tags: [data-quality, scorecard, validation-rules]
+    content: >-
+      Meridian applies a standardized rule library covering completeness,
+      validity, uniqueness, and timeliness to every pipeline it builds, and
+      delivers a data-quality scorecard to the client on a monthly cadence.
+
+  - id: DG-02
+    category: data_governance
+    title: Master data management approach
+    tags: [mdm, golden-record, matching, deduplication]
+    content: >-
+      For core entities such as addresses, parcels, and vendors, Meridian
+      builds golden-record matching using a combination of deterministic and
+      fuzzy matching rules tuned to each client's specific data quality
+      issues.
+
+  - id: DG-03
+    category: data_governance
+    title: Metadata cataloging
+    tags: [metadata, catalog, data-asset-registry]
+    content: >-
+      Every data asset produced during an engagement is registered in a
+      lightweight metadata catalog that records its owner, refresh cadence,
+      and lineage notes, and is searchable by the client's own analysts.
+
+  - id: DG-04
+    category: data_governance
+    title: Data lineage tracking
+    tags: [lineage, column-level, traceability]
+    content: >-
+      Meridian captures column-level lineage for every transformation step
+      in a pipeline and exposes it to client analysts, so any field in a
+      report can be traced back to its originating source system.
+
+  # --- Pricing approach ---------------------------------------------------------------
+  - id: PRC-01
+    category: pricing_approach
+    title: Pricing model philosophy
+    tags: [pricing, fixed-fee, time-and-materials]
+    content: >-
+      Meridian prices in fixed fees by project phase wherever scope allows,
+      and uses time-and-materials pricing for discovery work and ongoing
+      enhancement work where scope is inherently open-ended. There is no
+      markup on third-party tooling costs passed through to the client.
+
+  - id: PRC-02
+    category: pricing_approach
+    title: Licensing approach
+    tags: [licensing, open-source, ownership]
+    content: >-
+      Meridian favors open-source and client-owned-license tooling wherever
+      practical. The client owns all delivered code, pipelines, and
+      documentation outright at project close, with no vendor lock-in
+      licensing fees.
+
+  - id: PRC-03
+    category: pricing_approach
+    title: Maintenance and support tiers
+    tags: [maintenance, support, sla-tiers]
+    content: >-
+      Meridian offers three post-launch support tiers — business-hours,
+      extended-hours, and 24/7 critical — sized to how operationally
+      important the platform is to the client, with pricing scaled
+      accordingly.
+
+  - id: PRC-04
+    category: pricing_approach
+    title: Change order process
+    tags: [change-order, scope-change, cost-impact]
+    content: >-
+      Any scope change outside the signed statement of work is documented in
+      a one-page change order describing the requested change along with
+      its cost and schedule impact, and work does not begin until the
+      client approves it.
