@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rfpdraft"
+version = "0.1.0"
+description = "CLI pipeline that turns an RFP document and a curated answer library into reviewed, citation-backed draft responses."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Andrew Henry", email = "aj@henrylabs.net" }]
+dependencies = [
+    "rank-bm25>=0.2.2",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+rfpdraft = "rfpdraft.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["rfpdraft*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
