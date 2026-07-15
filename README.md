@@ -1,5 +1,7 @@
 # rfp-drafter
 
+[![CI](https://github.com/HenryLabsConsulting/rfp-drafter/actions/workflows/ci.yml/badge.svg)](https://github.com/HenryLabsConsulting/rfp-drafter/actions/workflows/ci.yml)
+
 Respond to RFPs in hours, not weeks, without letting the AI ship a claim your firm can't back up.
 
 `rfpdraft` is a Python CLI pipeline that takes an RFP document and a curated answer
@@ -64,6 +66,13 @@ pip install -e .[dev]
 ruff check .
 pytest
 ```
+
+CI runs the same lint and test suite on every push and pull request against
+`main`, plus two CLI smoke checks: `rfpdraft parse` against the sample RFP
+must find all 18 questions, and two independent `rfpdraft retrieve` runs on
+the same query must produce byte-identical output — the retrieval
+determinism guarantee, checked at the CLI boundary rather than just in unit
+tests.
 
 ## Project layout
 

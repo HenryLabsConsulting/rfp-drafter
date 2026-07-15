@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install package and dev tooling
+        run: pip install -e ".[dev]"
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Unit tests
+        run: pytest -q
+
+      - name: CLI smoke test — parse the sample RFP
+        run: |
+          rfpdraft parse fixtures/lakeshore_rfp.md > /tmp/parsed.txt
+          test "$(grep -c '^Q' /tmp/parsed.txt)" -eq 18
+
+      - name: CLI smoke test — retrieval is deterministic across two runs
+        run: |
+          rfpdraft retrieve "Describe your data encryption standards, both at rest and in transit." > /tmp/retrieve_1.txt
+          rfpdraft retrieve "Describe your data encryption standards, both at rest and in transit." > /tmp/retrieve_2.txt
+          diff /tmp/retrieve_1.txt /tmp/retrieve_2.txt
