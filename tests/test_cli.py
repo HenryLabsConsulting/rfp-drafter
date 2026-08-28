@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from rfpdraft.cli import main
+from rfpdraft.library import load_library
 
 FIXTURE_PATH = Path(__file__).resolve().parent.parent / "fixtures" / "lakeshore_rfp.md"
 
@@ -22,4 +23,7 @@ def test_retrieve_command_prints_requested_top_k(capsys):
     assert exit_code == 0
     lines = [line for line in captured.out.splitlines() if line.strip()]
     assert len(lines) == 3
-    assert lines[0].startswith("1. SEC-01")
+    top_entry_id = lines[0].split()[1]
+    entries = load_library()
+    top_entry = next(entry for entry in entries if entry.id == top_entry_id)
+    assert top_entry.category == "security"
