@@ -39,7 +39,7 @@ rest of the pipeline to slot in without rework.
 Everything in this repo — the company, the RFP, the answer library — is invented for
 the demo. **Meridian Data Works**, a fictional boutique data consultancy, is
 responding to **Lakeshore County RFP 2026-14: Countywide Data Analytics & Reporting
-Platform**. The answer library (`data/answer_library.yaml`) holds ~40 hand-authored
+Platform**. The answer library (`rfpdraft/data/answer_library.yaml`) holds ~40 hand-authored
 entries covering company facts, delivery methodology, security posture, and past
 performance. The RFP fixture (`fixtures/lakeshore_rfp.md`) has 18 questions across 5
 sections — a few of them deliberately unanswerable from the library, so the
@@ -82,8 +82,8 @@ rfpdraft/
   library.py    # loads/validates the synthetic answer library
   retrieve.py   # BM25 retrieval over the answer library
   cli.py        # `rfpdraft <command>` entry point
-data/
-  answer_library.yaml   # ~40 synthetic answer-library entries
+  data/
+    answer_library.yaml # ~40 synthetic answer-library entries (ships with the package)
 fixtures/
   lakeshore_rfp.md       # synthetic RFP fixture (18 questions, 5 sections)
 tests/

@@ -27,6 +27,9 @@ rfpdraft = "rfpdraft.cli:main"
 [tool.setuptools.packages.find]
 include = ["rfpdraft*"]
 
+[tool.setuptools.package-data]
+rfpdraft = ["data/*.yaml"]
+
 [tool.ruff]
 line-length = 100
 target-version = "py312"

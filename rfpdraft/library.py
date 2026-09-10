@@ -1,7 +1,7 @@
 """Load and validate the synthetic answer library used for retrieval and drafting.
 
 The library is a hand-authored YAML file of citable entries (see
-``data/answer_library.yaml``). Each entry has a stable id that later
+``rfpdraft/data/answer_library.yaml``). Each entry has a stable id that later
 pipeline stages cite directly, so id uniqueness is enforced at load time.
 """
 
@@ -13,7 +13,8 @@ from typing import Any
 
 import yaml
 
-_DEFAULT_LIBRARY_PATH = Path(__file__).resolve().parent.parent / "data" / "answer_library.yaml"
+# Ships inside the package so non-editable installs resolve it too.
+_DEFAULT_LIBRARY_PATH = Path(__file__).resolve().parent / "data" / "answer_library.yaml"
 
 
 @dataclass(frozen=True)
@@ -39,7 +40,7 @@ class LibraryEntry:
 
 def load_library(path: str | Path | None = None) -> list[LibraryEntry]:
     """Load and validate the answer library from ``path`` (defaults to the
-    repo's ``data/answer_library.yaml``).
+    bundled ``rfpdraft/data/answer_library.yaml``).
     """
     library_path = Path(path) if path is not None else _DEFAULT_LIBRARY_PATH
     raw = yaml.safe_load(library_path.read_text(encoding="utf-8"))
