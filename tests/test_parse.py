@@ -67,3 +67,15 @@ def test_level_one_heading_is_not_treated_as_a_section_boundary():
     questions = parse_questions(markdown)
     assert len(questions) == 1
     assert questions[0].section == "Real Section"
+
+
+def test_question_ids_are_unique_when_sections_restart_numbering():
+    markdown = (
+        "## Section A\n\n1. First A.\n2. Second A.\n\n"
+        "## Section B\n\n1. First B.\n2. Second B.\n"
+    )
+    questions = parse_questions(markdown)
+    assert len(questions) == 4
+    ids = [q.id for q in questions]
+    assert ids == ["Q1", "Q2", "Q3", "Q4"]
+    assert len(set(ids)) == 4, "question ids must be globally unique"

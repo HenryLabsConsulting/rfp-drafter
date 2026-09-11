@@ -27,10 +27,11 @@ class Question:
     number: int
     section: str
     text: str
+    seq: int = 0
 
     @property
     def id(self) -> str:
-        return f"Q{self.number}"
+        return f"Q{self.seq}"
 
 
 def parse_questions(markdown_text: str) -> list[Question]:
@@ -38,20 +39,24 @@ def parse_questions(markdown_text: str) -> list[Question]:
 
     Question numbers are taken verbatim from the source numbering rather
     than re-numbered sequentially, so gaps or a non-standard start number in
-    the source document are preserved as-is.
+    the source document are preserved as-is. Each Question receives a
+    document-wide sequential ``seq`` that drives its ``id``, preventing
+    collisions when multiple sections restart numbering from 1.
     """
     questions: list[Question] = []
     current_section = _DEFAULT_SECTION
     pending: tuple[int, str] | None = None
     buffer: list[str] = []
+    seq = 0
 
     def flush() -> None:
-        nonlocal pending, buffer
+        nonlocal pending, buffer, seq
         if pending is not None:
             number, first_line = pending
             text_lines = [first_line, *buffer]
             text = " ".join(line.strip() for line in text_lines if line.strip())
-            questions.append(Question(number=number, section=current_section, text=text))
+            seq += 1
+            questions.append(Question(number=number, section=current_section, text=text, seq=seq))
         pending = None
         buffer = []
 
